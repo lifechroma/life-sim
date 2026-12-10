@@ -71,7 +71,6 @@ const allTags = [...new Set(areas.flatMap((area) => area.tags))];
 // クリックするたびに追加・削除されるタグの箱
 const selectedTags = ref<string[]>([]);
 
-
 function toggleTag(tag: string) {
   // もし selectedTags にこの tag が含まれていたら
   if (selectedTags.value.includes(tag)) {
