@@ -1,15 +1,5 @@
 <script setup lang="ts">
-// 地域データの形（W2で shared/types/area.ts に移す）
-type Area = {
-  id: string;
-  name: string;
-  prefecture: string;
-  catchphrase: string;
-  tags: string[];
-  rentAverage?: number;
-  thumbnailMediaId: string;
-  mediaIds: string[];
-};
+import type { Area } from '#shared/types/area';
 
 // 地域の固定データ（W4でAPIから取るように変える）
 const areas: Area[] = [
