@@ -133,11 +133,10 @@ function resetSelectedTags() {
     <p v-if="filteredAreas.length === 0" class="area-list__empty">
       条件に合う地域が見つかりませんでした。
     </p>
+
     <ul v-else class="area-list__areas">
-      <li v-for="area in filteredAreas" :key="area.id" class="area-list__area">
-        <h2 class="area-list__area-name">{{ area.name }}</h2>
-        <p class="area-list__area-catchphrase">{{ area.catchphrase }}</p>
-        <p class="area-list__area-tags">{{ area.tags.join(', ') }}</p>
+      <li v-for="area in filteredAreas" :key="area.id">
+        <AreaCard :area="area" />
       </li>
     </ul>
   </div>
@@ -245,29 +244,11 @@ function resetSelectedTags() {
     text-align: center;
   }
 
-  // 地域の一覧（W2 で AreaCard に切り出す）
+  // 地域の一覧（並べ方だけを持つ。カード1枚の見た目は AreaCard.vue）
   &__areas {
     display: grid;
     gap: var(--space-md);
     list-style: none;
-  }
-
-  &__area {
-    padding: var(--space-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface);
-  }
-
-  &__area-name {
-    margin-bottom: var(--space-xs);
-    font-size: var(--font-size-lg);
-  }
-
-  &__area-tags {
-    margin-top: var(--space-sm);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
   }
 }
 </style>
