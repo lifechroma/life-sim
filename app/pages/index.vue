@@ -83,6 +83,12 @@ const filteredAreas = computed(() => {
 function resetSelectedTags() {
   selectedTags.value = [];
 }
+
+// 地域詳細へ移動する
+function goToAreaDetail(id: string) {
+  // Nuxt のページ遷移 API を使って、地域詳細ページへ移動する
+  navigateTo(`/areas/${id}`);
+}
 </script>
 
 <template>
@@ -136,7 +142,7 @@ function resetSelectedTags() {
 
     <ul v-else class="area-list__areas">
       <li v-for="area in filteredAreas" :key="area.id">
-        <AreaCard :area="area" />
+        <AreaCard :area="area" @select="goToAreaDetail" />
       </li>
     </ul>
   </div>
