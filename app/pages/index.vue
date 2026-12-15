@@ -1,76 +1,11 @@
 <script setup lang="ts">
-// 地域データの形（W2で shared/types/area.ts に移す）
-type Area = {
-  id: string;
-  name: string;
-  prefecture: string;
-  catchphrase: string;
-  tags: string[];
-  rentAverage?: number;
-  thumbnailMediaId: string;
-  mediaIds: string[];
-};
-
-// 地域の固定データ（W4でAPIから取るように変える）
-const areas: Area[] = [
-  {
-    id: 'kichijoji',
-    name: '吉祥寺',
-    prefecture: '東京都',
-    catchphrase: '公園とカフェがそろう街',
-    tags: ['カフェが多い', '公園が近い', '駅が近い'],
-    rentAverage: 90000,
-    thumbnailMediaId: 'kichijoji-thumb',
-    mediaIds: [],
-  },
-  {
-    id: 'fussa',
-    name: '福生',
-    prefecture: '東京都',
-    catchphrase: 'アメリカンな街',
-    tags: ['アメリカン', '米軍基地が近い'],
-    rentAverage: 70000,
-    thumbnailMediaId: 'fussa-thumb',
-    mediaIds: [],
-  },
-  {
-    id: 'kawagoe',
-    name: '川越',
-    prefecture: '埼玉県',
-    catchphrase: '小江戸の街',
-    tags: ['歴史的建造物が多い', '観光地', '自然が多い'],
-    rentAverage: 60000,
-    thumbnailMediaId: 'kawagoe-thumb',
-    mediaIds: [],
-  },
-  {
-    id: 'kawasaki',
-    name: '川崎',
-    prefecture: '神奈川県',
-    catchphrase: '工業地帯の街',
-    tags: ['工業地帯', '工場夜景', '駅が近い', 'カフェが多い'],
-    rentAverage: 80000,
-    thumbnailMediaId: 'kawasaki-thumb',
-    mediaIds: [],
-  },
-  {
-    id: 'yokohama',
-    name: '横浜',
-    prefecture: '神奈川県',
-    catchphrase: '港町の街',
-    tags: ['港町', '観光地', '駅が近い', 'カフェが多い'],
-    rentAverage: 85000,
-    thumbnailMediaId: 'yokohama-thumb',
-    mediaIds: [],
-  },
-];
+import { areas } from '~/data/areas';
 
 // すべての地域のタグを1つの箱に集め、同じタグは1つだけ残して、一覧にする
 const allTags = [...new Set(areas.flatMap((area) => area.tags))];
 
 // クリックするたびに追加・削除されるタグの箱
 const selectedTags = ref<string[]>([]);
-
 
 function toggleTag(tag: string) {
   // もし selectedTags にこの tag が含まれていたら
@@ -93,6 +28,12 @@ const filteredAreas = computed(() => {
 // リセット
 function resetSelectedTags() {
   selectedTags.value = [];
+}
+
+// 地域詳細へ移動する
+function goToAreaDetail(id: string) {
+  // Nuxt のページ遷移 API を使って、地域詳細ページへ移動する
+  navigateTo(`/areas/${id}`);
 }
 </script>
 
@@ -144,11 +85,10 @@ function resetSelectedTags() {
     <p v-if="filteredAreas.length === 0" class="area-list__empty">
       条件に合う地域が見つかりませんでした。
     </p>
+
     <ul v-else class="area-list__areas">
-      <li v-for="area in filteredAreas" :key="area.id" class="area-list__area">
-        <h2 class="area-list__area-name">{{ area.name }}</h2>
-        <p class="area-list__area-catchphrase">{{ area.catchphrase }}</p>
-        <p class="area-list__area-tags">{{ area.tags.join(', ') }}</p>
+      <li v-for="area in filteredAreas" :key="area.id">
+        <AreaCard :area="area" @select="goToAreaDetail" />
       </li>
     </ul>
   </div>
@@ -256,29 +196,11 @@ function resetSelectedTags() {
     text-align: center;
   }
 
-  // 地域の一覧（W2 で AreaCard に切り出す）
+  // 地域の一覧（並べ方だけを持つ。カード1枚の見た目は AreaCard.vue）
   &__areas {
     display: grid;
     gap: var(--space-md);
     list-style: none;
-  }
-
-  &__area {
-    padding: var(--space-md);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background-color: var(--color-surface);
-  }
-
-  &__area-name {
-    margin-bottom: var(--space-xs);
-    font-size: var(--font-size-lg);
-  }
-
-  &__area-tags {
-    margin-top: var(--space-sm);
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
   }
 }
 </style>
