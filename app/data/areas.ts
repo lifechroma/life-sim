@@ -9,8 +9,8 @@ export const areas: Area[] = [
     catchphrase: '公園とカフェがそろう街',
     tags: ['カフェが多い', '公園が近い', '駅が近い'],
     rentAverage: 90000,
-    thumbnailMediaId: 'kichijoji-thumb',
-    mediaIds: [],
+    thumbnailMediaId: 'kichijoji',
+    mediaIds: ['kichijoji', 'kichijoji-2', 'kichijoji-3'],
   },
   {
     id: 'fussa',
@@ -19,7 +19,7 @@ export const areas: Area[] = [
     catchphrase: 'アメリカンな街',
     tags: ['アメリカン', '米軍基地が近い'],
     rentAverage: 70000,
-    thumbnailMediaId: 'fussa-thumb',
+    thumbnailMediaId: 'fussa',
     mediaIds: [],
   },
   {
@@ -29,7 +29,7 @@ export const areas: Area[] = [
     catchphrase: '小江戸の街',
     tags: ['歴史的建造物が多い', '観光地', '自然が多い'],
     rentAverage: 60000,
-    thumbnailMediaId: 'kawagoe-thumb',
+    thumbnailMediaId: 'kawagoe',
     mediaIds: [],
   },
   {
