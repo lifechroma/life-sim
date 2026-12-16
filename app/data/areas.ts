@@ -15,7 +15,7 @@ export const areas: Area[] = [
     id: 'kichijoji',
     name: '吉祥寺',
     prefecture: '東京都',
-    // catchphrase: '公園とカフェがそろう街',
+    catchphrase: '公園とカフェがそろう街',
     tags: ['カフェが多い', '公園が近い', '駅が近い'],
     rentAverage: 90000,
     thumbnailMediaId: 'kichijoji',
