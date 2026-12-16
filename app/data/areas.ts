@@ -1,6 +1,15 @@
+// LEARN: データの形（型）を読み込む
+// 項目の意味は shared/types/area.ts を見る
 import type { Area } from '#shared/types/area';
 
 // 地域の固定データ（W4でAPIから取るように変える）
+// 地域を増やすときは { 〜 }, のかたまりを1つコピーして中身を書き換える。
+// - id は URL に使われる（例: /areas/kichijoji）ので、半角英数字で他と重ならないようにする
+// - thumbnailMediaId と mediaIds には、app/data/media.ts にある写真の id を書く
+// LEARN: export ＝ 他のファイルから import して使えるようにする、という意味。
+// LEARN: const ＝ 名前（areas）に別のものを入れ直さない変数。
+// LEARN: : Area[] ＝「Area の形をしたデータが並んだ配列」という決まり。項目の書き忘れや打ち間違いがあるとエディタが教えてくれる。
+// LEARN: [ ] が配列（リスト）、{ } が1件分のデータ（オブジェクト）。
 export const areas: Area[] = [
   {
     id: 'kichijoji',

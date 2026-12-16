@@ -1,9 +1,23 @@
 <script setup lang="ts">
+// 地域カード1枚分の部品（コンポーネント）。
+// 使う側（index.vue）では <AreaCard :area="..." @select="..." /> のように書く。
+// LEARN: ※ app/components/ に置いた部品は、Nuxt が自動で読み込むので import しなくても使える。
+
+// LEARN: 「Area」というデータの形（型）を読み込む。#shared は プロジェクト直下の shared/ フォルダのこと。
+// LEARN: import type は「型だけ」を読み込む書き方で、実際の画面の動きには影響しない。
 import type { Area } from '#shared/types/area';
+
+// LEARN: props（プロップス）＝ 親から受け取るデータ。
+// LEARN: ここでは「area という名前で、Area の形をしたデータを1つ受け取る」と宣言している。
+// LEARN: 受け取った area は、下の <template> の中でそのまま area.name のように使える。
 defineProps<{
   area: Area;
 }>();
 
+// カードが押されたら、親へ select の合図を地域の id 付きで送る
+// LEARN: emit（エミット）＝ 子から親へ「何かが起きたよ」と知らせるしくみ。
+// LEARN: ここでは「select という合図を、地域の id（文字列）を1つ付けて送れる」と宣言している。
+// LEARN: 親側では @select="関数名" と書くと、合図が来たときにその関数が呼ばれる。
 const emit = defineEmits<{
   select: [id: string];
 }>();
@@ -12,15 +26,18 @@ const emit = defineEmits<{
 <template>
   <article class="area-card">
     <h2 class="area-card__name">
+      <!-- LEARN: @click ＝ クリックされたときに実行する処理。ここでは親へ select の合図と、この地域の id を送る -->
       <button
         type="button"
         class="area-card__button"
         @click="emit('select', area.id)"
       >
+        <!-- LEARN: {{ }} の中に書いた値が、そのまま文字として画面に出る -->
         {{ area.name }}
       </button>
     </h2>
     <p class="area-card__catchphrase">{{ area.catchphrase }}</p>
+    <!-- LEARN: join(', ') ＝ 配列の中身を「, 」でつないで1つの文字列にする（例: ['A', 'B'] → "A, B"） -->
     <p class="area-card__tags">{{ area.tags.join(', ') }}</p>
   </article>
 </template>

@@ -1,19 +1,30 @@
 <script setup lang="ts">
+// 写真を並べて表示する部品（コンポーネント）。
+// 使う側では <MediaGallery :items="写真の配列">説明文</MediaGallery> のように書く。
+
+// LEARN: 「Media」というデータの形（型）を読み込む（実際の動きには影響しない）
 import type { Media } from '#shared/types/media';
 
+// LEARN: props（親から受け取るデータ）の宣言。
+// LEARN: Media[] の [] は「Media がいくつも入った配列（リスト）」という意味。
 defineProps<{
-  items: Media[]; // Media の配列。名前も複数形の items にする
+  items: Media[]; // 配列なので、名前は複数形の items にする
 }>();
 </script>
 
 <template>
   <div class="media-gallery">
     <ul class="media-gallery__list">
+      <!-- LEARN: v-for ＝ 配列の数だけ、この <li> をくり返し作る。 -->
+      <!-- LEARN: items の中身を1つずつ取り出して、item という名前で使えるようにしている。 -->
+      <!-- LEARN: :key ＝ くり返した1つ1つを見分けるための目印。重ならない値（id）を入れる決まり。 -->
       <li v-for="item in items" :key="item.id" class="media-gallery__item">
+        <!-- LEARN: 属性の前の「:」＝ 文字そのものではなく、データの値を入れるという意味（:src なら item.url の中身が入る） -->
         <img :src="item.url" :alt="item.alt" class="media-gallery__image" />
       </li>
     </ul>
     <div class="media-gallery__caption">
+      <!-- LEARN: <slot /> ＝ 使う側が <MediaGallery>〜</MediaGallery> の間に書いた中身が、ここに差し込まれる -->
       <slot />
     </div>
   </div>
