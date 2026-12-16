@@ -24,7 +24,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <article class="area-card">
+  <article class="area-card" data-testid="area-card">
     <h2 class="area-card__name">
       <!-- LEARN: @click ＝ クリックされたときに実行する処理。ここでは親へ select の合図と、この地域の id を送る -->
       <button
