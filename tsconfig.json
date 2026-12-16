@@ -1,4 +1,6 @@
 {
+  // TypeScript の設定ファイル。中身の設定は Nuxt が .nuxt/ フォルダに自動で作るので、
+  // ここではそれを読み込んでいるだけ。基本的に手で変えなくてよい。
   // https://nuxt.com/docs/guide/concepts/typescript
   "files": [],
   "references": [

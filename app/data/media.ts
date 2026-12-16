@@ -1,5 +1,9 @@
+// LEARN: データの形（型）を読み込む
+// 項目の意味は shared/types/media.ts を見る
 import type { Media } from '#shared/types/media';
 
+// 写真の固定データ。地域（app/data/areas.ts）からは、ここの id を指定して写真を使う。
+// 写真を増やすときは { 〜 }, のかたまりを1つコピーして、id を他と重ならない名前にする。
 export const media: Media[] = [
   {
     id: 'kichijoji',
