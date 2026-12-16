@@ -19,4 +19,11 @@ export default defineNuxtConfig({
   // 全ページに読み込む CSS
   // LEARN: ~ は app/ フォルダのこと
   css: ['~/assets/styles/main.scss'],
+  // Playwright の設定と E2E テストも型チェックの対象にする
+  typescript: {
+    nodeTsConfig: {
+      compilerOptions: { types: ['node'] },
+      include: ['../playwright.config.ts', '../tests/e2e/**/*'],
+    },
+  },
 });
